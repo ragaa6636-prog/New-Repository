@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  /* تعريف الألوان التاريخية لتستخدمها بسهولة */
+  --color-royal-purple: #4a1a4c;
+  --color-blood-red: #8b0000;
+  --color-parchment: #fdf5e6;
+  --color-gold-accent: #d4af37;
+}
+
+:root {
+  /* الخلفية بيضاء صريحة */
+  --background: #ffffff;
+  /* الخط أسود داكن جداً للوضوح */
+  --foreground: #111111;
+}
+
+/* إلغاء الوضع الليلي لضمان ثبات التصميم */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #111111;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  /* خط Serif يعطي الطابع التاريخي للمخطوطات */
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* تصميم الزر (الختم الملكي) */
+@layer components {
+  .btn {
+    display: inline-block;
+    background-color: #8b0000; /* أحمر داكن */
+    color: #ffffff; /* كتابة بيضاء */
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1.25rem;
+    text-decoration: none;
+    border: 2px solid #d4af37; /* حد ذهبي */
+    box-shadow: 4px 4px 0px #4a0000; /* ظل غامق */
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 0px #4a0000;
+    background-color: #a00000;
+  }
+}
+
+/* تنسيق العناوين التاريخية */
+h1, h2, h3 {
+  color: #8b0000; /* أحمر داكن لكل العناوين */
+  font-family: serif;
+}
